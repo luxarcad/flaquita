@@ -29,17 +29,22 @@ export default function PoemDialog({
     ).matches;
 
     const tween = reducedMotion
-      ? null
-      : gsap.from(dialog, {
-          opacity: 0,
-          y: 24,
-          scale: 0.96,
-          duration: 0.48,
-          ease: "power3.out",
-        });
+    ? null
+    : gsap.fromTo(
+      dialog,
+      { opacity: 0, y: 24, scale: 0.96 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.48,
+        ease: "power3.out",
+      },
+    );
 
     return () => {
       tween?.kill();
+      gsap.set(dialog, { clearProps: "all" });
 
       if (dialog.open) dialog.close();
     };
